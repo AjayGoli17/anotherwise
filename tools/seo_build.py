@@ -15,7 +15,7 @@ import html, json, pathlib, re, subprocess, sys, tempfile, datetime
 
 # ============ SETTINGS (edit here) ============
 SITE = "https://anotherwise.in"      # no trailing slash
-EMAIL = "ajaygoli17@gmail.com"
+EMAIL = "connect@anotherwise.in"
 PHONE = "+919347435990"
 PHONE_PRETTY = "+91 93474 35990"
 LINKEDIN = "https://www.linkedin.com/in/ajay-goli-35182640b/"
