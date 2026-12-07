@@ -1,0 +1,3 @@
+# Send the old Netlify URL and www to the primary domain (301 = permanent, passes SEO signals)
+https://anotherwise.netlify.app/*   https://anotherwise.in/:splat   301!
+https://www.anotherwise.in/*        https://anotherwise.in/:splat    301!

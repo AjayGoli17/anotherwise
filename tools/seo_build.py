@@ -4,7 +4,7 @@ Anotherwise SEO build script.
 
 Safe to re-run: every change sits between markers and is replaced, not duplicated.
 
-When you buy a custom domain:
+Primary domain is anotherwise.in. To change domain later:
   1. Change SITE below (one line).
   2. From the project folder run:  python3 tools/seo_build.py
   3. Re-upload the site.
@@ -14,7 +14,7 @@ Needs: Python 3, Node.js (to read case study data), Pillow (for images, optional
 import html, json, pathlib, re, subprocess, sys, tempfile, datetime
 
 # ============ SETTINGS (edit here) ============
-SITE = "https://anotherwise.netlify.app"      # no trailing slash
+SITE = "https://anotherwise.in"      # no trailing slash
 EMAIL = "ajaygoli17@gmail.com"
 PHONE = "+919347435990"
 PHONE_PRETTY = "+91 93474 35990"
@@ -160,6 +160,7 @@ def head_block(fn, p):
         f'<meta name="twitter:image" content="{abs_url("/og-image.png?v=202611230016")}">',
         '<link rel="icon" href="/favicon.ico" sizes="any">',
         '<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">',
+        '<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">',
         '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<link rel="manifest" href="/site.webmanifest">',
@@ -303,7 +304,7 @@ def make_images():
         print("  ! anotherwise-app-icon-2.png not found: skipped images")
         return
     icon = Image.open(src).convert("RGBA")
-    for name, size in (("icon-32.png", 32), ("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)):
+    for name, size in (("icon-32.png", 32), ("icon-48.png", 48), ("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)):
         icon.resize((size, size), Image.LANCZOS).save(ROOT / name, optimize=True)
     icon.resize((48, 48), Image.LANCZOS).save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 
